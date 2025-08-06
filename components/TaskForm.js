@@ -6,6 +6,7 @@ export default function TaskForm({ editingTask, onCancel }) {
   const [priority, setPriority] = useState('Medium');
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState('');
+  const [dueDate, setDueDate] = useState('');
   
   const { addTask, updateTask } = useTasks();
 
@@ -14,6 +15,7 @@ export default function TaskForm({ editingTask, onCancel }) {
       setTitle(editingTask.title);
       setPriority(editingTask.priority);
       setCompleted(editingTask.completed);
+      setDueDate(editingTask.dueDate || '');
     }
   }, [editingTask]);
 
@@ -30,7 +32,12 @@ export default function TaskForm({ editingTask, onCancel }) {
       return;
     }
 
-    const taskData = { title: title.trim(), priority, completed };
+    if (dueDate && new Date(dueDate) < new Date(new Date().toDateString())) {
+      setError('Due date cannot be in the past');
+      return;
+    }
+
+    const taskData = { title: title.trim(), priority, completed, dueDate };
 
     if (editingTask) {
       updateTask({ ...editingTask, ...taskData });
@@ -42,6 +49,7 @@ export default function TaskForm({ editingTask, onCancel }) {
     setTitle('');
     setPriority('Medium');
     setCompleted(false);
+    setDueDate('');
     setError('');
     
     if (onCancel) onCancel();
@@ -82,6 +90,16 @@ export default function TaskForm({ editingTask, onCancel }) {
           />
           Completed
         </label>
+      </div>
+
+      <div className="form-group">
+        <label>Due Date:</label>
+        <input
+          type="date"
+          value={dueDate}
+          onChange={e => setDueDate(e.target.value)}
+          min={new Date().toISOString().split('T')[0]}
+        />
       </div>
 
       <div className="form-actions">

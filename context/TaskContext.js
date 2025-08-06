@@ -20,6 +20,7 @@ function taskReducer(state, action) {
         title: action.payload.title,
         priority: action.payload.priority,
         completed: action.payload.completed,
+        dueDate: action.payload.dueDate || '',
         createdAt: new Date().toISOString()
       };
       const updatedTasks = [...state.tasks, newTask];
@@ -39,6 +40,8 @@ function taskReducer(state, action) {
       return { ...state, filter: action.payload, currentPage: 1 };
     case 'SET_PAGE':
       return { ...state, currentPage: action.payload };
+    case 'SET_ITEMS_PER_PAGE':
+      return { ...state, itemsPerPage: action.payload, currentPage: 1 };
     default:
       return state;
   }
@@ -59,6 +62,7 @@ export function TaskProvider({ children }) {
   const deleteTask = (id) => dispatch({ type: 'DELETE_TASK', payload: id });
   const setFilter = (filter) => dispatch({ type: 'SET_FILTER', payload: filter });
   const setPage = (page) => dispatch({ type: 'SET_PAGE', payload: page });
+  const setItemsPerPage = (num) => dispatch({ type: 'SET_ITEMS_PER_PAGE', payload: num });
 
   return (
     <TaskContext.Provider value={{
@@ -67,7 +71,8 @@ export function TaskProvider({ children }) {
       updateTask,
       deleteTask,
       setFilter,
-      setPage
+      setPage,
+      setItemsPerPage
     }}>
       {children}
     </TaskContext.Provider>

@@ -25,7 +25,7 @@ export default function TasksPage() {
     <TaskProvider>
       <Layout>
         <TaskForm editingTask={editingTask} onCancel={handleCancelEdit} />
-        <TaskList onEdit={handleEdit} />
+        <TaskList onEdit={handleEdit} editingTaskId={editingTask ? editingTask.id : null} />
       </Layout>
     </TaskProvider>
   );
